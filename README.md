@@ -1,16 +1,110 @@
-# React + Vite
+# 🌍 GeoPlay
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**GeoPlay** es una aplicación web *Mobile-First* que funciona como una suite de minijuegos rápidos de geografía. Está construida con una arquitectura modular para añadir nuevos modos de juego reutilizando los mismos datasets.
 
-Currently, two official plugins are available:
+## 🎮 Minijuegos disponibles
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### PinDrop
+Inspirado en el clásico *Ovi Maps Challenge*, el objetivo es localizar ciudades y monumentos pinchando lo más cerca y rápido posible sobre un mapa satelital sin etiquetas ni fronteras.
 
-## React Compiler
+- **Modos de juego:** *Todo*, *Solo Capitales* (las 195 capitales del mundo) y *Solo Monumentos* (200 maravillas y lugares icónicos).
+- **Partidas de 10 rondas** aleatorias con zoom limitado para premiar el conocimiento geográfico general.
+- **Puntuación exponencial** basada en la distancia real (fórmula de Haversine) y trazado de línea curva geodésica con soporte para el antimeridiano ($\pm 180^\circ$).
+- **Temporizador global** con bonus de velocidad (+500 pts si terminas en menos de 60 segundos) y pausa automática entre rondas.
+- **Ranking global (Top 10 por modo)** compartido en tiempo real mediante Supabase, con desempate por tiempo.
+- **Récords locales** independientes por modo guardados en `localStorage`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Stack técnico
 
-## Expanding the ESLint configuration
+- **Frontend:** React + Vite + React Router
+- **Estilos:** Tailwind CSS
+- **Mapas:** Leaflet (`react-leaflet`) con teselas satelitales *Esri World Imagery*
+- **Base de datos / Ranking:** Supabase (PostgreSQL con políticas RLS públicas)
+- **Iconos:** Lucide React
+- **Despliegue:** Vercel
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 Instalación y uso en local
+
+1. Clona el repositorio:
+   ```bash
+   git clone [https://github.com/tu-usuario/GeoPlay.git](https://github.com/tu-usuario/GeoPlay.git)
+   cd GeoPlay
+   ```
+2. Instala las dependencias:
+   ```bash
+   npm install
+   ```
+3. Crea un archivo `.env.local` en la raíz del proyecto con tus credenciales de Supabase (necesarias para el ranking global):
+   ```env
+   VITE_SUPABASE_URL=[https://tu-proyecto.supabase.co](https://tu-proyecto.supabase.co)
+   VITE_SUPABASE_ANON_KEY=tu_publishable_key
+   ```
+4. Arranca el servidor de desarrollo:
+   ```bash
+   npm run dev
+   ```
+
+## 📁 Estructura del proyecto
+
+```text
+GeoPlay/
+├── public/
+│   └── icons/                     # Iconos para el futuro manifest PWA
+├── src/
+│   ├── components/
+│   │   ├── layout/
+│   │   │   └── AppLayout.jsx      # Shell común (cabecera y navegación al Hub)
+│   │   └── ui/                    # Componentes reutilizables (futuros botones, modales, etc.)
+│   ├── data/
+│   │   └── locations.json         # Dataset maestro: 195 capitales + 200 monumentos
+│   ├── games/
+│   │   └── pindrop/
+│   │       ├── PinDropGame.jsx    # Selector de modo, rondas, temporizador, récord y resumen
+│   │       ├── components/
+│   │       │   ├── GameMap.jsx    # Mapa Leaflet satelital mudo, pines, flyToBounds y geodésica
+│   │       │   └── Leaderboard.jsx# Componente Top 10 global conectado a Supabase
+│   │       └── utils/
+│   │           └── geoMath.js     # Haversine, puntuación exponencial y geodésica con fix ±180°
+│   ├── hooks/                     # Hooks personalizados (ej. useLocalStorage)
+│   ├── lib/
+│   │   └── supabase.js            # Cliente de Supabase y helpers (fetchLeaderboard, submitScore)
+│   ├── pages/
+│   │   ├── LandingPage.jsx        # Pantalla de bienvenida con mapamundi 2x2 y brújula animada
+│   │   └── HomeHub.jsx            # Menú de selección de minijuegos con tarjetas y previews
+│   ├── App.jsx                    # Enrutado principal (/, /hub, /play/pindrop)
+│   ├── index.css                  # Configuración de Tailwind CSS
+│   └── main.jsx                   # Punto de entrada (incluye leaflet.css)
+├── .env.local                     # Variables de entorno locales (ignorado en Git)
+├── index.html
+├── package.json
+├── vercel.json                    # Rewrites para evitar 404 en rutas SPA
+└── vite.config.js
+```
+
+## 🗺️ Roadmap
+
+- [x] **Fase 0 — Base y arquitectura**
+  - Configuración inicial con Vite, React, Tailwind CSS y React Router
+  - Layout común y menú principal (`HomeHub`)
+  - Estructura modular preparada para múltiples minijuegos
+- [x] **Fase 1 — MVP PinDrop (Mapa y matemáticas)**
+  - Mapa satelital mudo con Leaflet (*Esri World Imagery*) y zoom limitado (`maxZoom: 7`)
+  - Pines personalizados animados y selección táctil con confirmación
+  - Fórmula de Haversine, puntuación exponencial con radio perfecto y línea geodésica
+  - Fix del antimeridiano ($\pm 180^\circ$) en el trazado de la línea y el encuadre (`flyToBounds`)
+- [x] **Fase 2 — Game Loop y contenido**
+  - Partidas aleatorias de 10 rondas con resumen final detallado
+  - Dataset `locations.json` ampliado a **395 ubicaciones** (195 capitales + 200 monumentos)
+  - Selector de modo (*Todo*, *Solo Capitales*, *Solo Monumentos*)
+  - Temporizador global con pausa entre rondas y bonus de velocidad (+500 pts en < 60 s)
+  - Récords independientes por modo en `localStorage` (desempate por tiempo)
+- [x] **Fase 3 — Despliegue, ranking global e interfaz**
+  - Despliegue en Vercel y configuración de rutas SPA (`vercel.json`)
+  - Ranking global compartido con Supabase (Top 10 por modo con RLS)
+  - Pantalla de entrada inmersiva (`LandingPage`) con mapamundi completo y brújula SVG
+  - Rediseño del `HomeHub` con tarjetas y mini-previews visuales
+- [ ] **Fase 4 — PWA y expansión de la suite**
+  - Configuración PWA (`manifest.json`, service worker e iconos) para instalar en móvil
+  - Nuevo minijuego: Capitales Express (reutilizando `locations.json`)
+  - Nuevo minijuego: ¿Cuál es mayor? (comparador de tamaños de países con `countries.json`)
+  - Modo *Difícil* / filtros por región (Europa, Asia, América, África, Oceanía)

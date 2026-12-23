@@ -1,41 +1,203 @@
 import { Link } from 'react-router-dom'
-import { MapPin, Lock } from 'lucide-react'
+import { MapPin, Lock, ArrowRight, Globe2, Scale } from 'lucide-react'
+
+function PinDropPreview() {
+  return (
+    <div className="relative h-44 w-full overflow-hidden rounded-2xl bg-[#070d1d] border border-slate-800/80 flex items-center justify-center">
+      {/* Fondo de mapa satelital muy sutil */}
+      <div
+        className="absolute inset-0 bg-cover bg-center opacity-30 saturate-125 group-hover:scale-105 transition-transform duration-500"
+        style={{
+          backgroundImage:
+            "url('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/3/3/3')",
+        }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#070d1d] via-transparent to-[#070d1d]/40" />
+
+      {/* Línea geodésica curva conectando el pin del jugador con el objetivo */}
+      <svg viewBox="0 0 260 120" className="relative z-10 w-full h-full">
+        <path
+          d="M 72 78 Q 130 22 188 54"
+          fill="none"
+          stroke="#fbbf24"
+          strokeWidth="2.5"
+          strokeDasharray="6 5"
+          strokeLinecap="round"
+          className="opacity-90"
+        />
+
+        {/* Etiqueta de distancia / puntuación en medio de la curva */}
+        <g transform="translate(130, 32)">
+          <rect
+            x="-30"
+            y="-12"
+            width="60"
+            height="22"
+            rx="11"
+            fill="#0f172a"
+            stroke="#334155"
+            strokeWidth="1"
+          />
+          <text
+            x="0"
+            y="3"
+            textAnchor="middle"
+            fill="#34d399"
+            fontSize="10"
+            fontWeight="700"
+            fontFamily="ui-monospace, monospace"
+          >
+            +842 pts
+          </text>
+        </g>
+
+        {/* Pin del jugador (izquierda) */}
+        <g transform="translate(72, 78)">
+          <circle r="10" fill="#f43f5e" opacity="0.2" className="animate-ping" />
+          <circle r="6" fill="#f43f5e" stroke="#0f172a" strokeWidth="2" />
+        </g>
+
+        {/* Pin objetivo real (derecha) */}
+        <g transform="translate(188, 54)">
+          <circle r="12" fill="#10b981" opacity="0.22" />
+          <circle r="6" fill="#10b981" stroke="#0f172a" strokeWidth="2" />
+        </g>
+      </svg>
+
+      {/* Mini tarjeta flotante arriba a la izquierda */}
+      <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-[11px] font-medium text-slate-200 shadow-lg">
+        <MapPin className="w-3 h-3 text-emerald-400" />
+        <span>Tokio</span>
+      </div>
+    </div>
+  )
+}
+
+function ComingSoonPreview({ icon: Icon, label }) {
+  return (
+    <div className="relative h-44 w-full overflow-hidden rounded-2xl bg-[#070d1d] border border-slate-800/80 flex flex-col items-center justify-center gap-3">
+      <div className="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-500">
+        <Icon className="w-6 h-6" />
+      </div>
+      <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 border border-slate-800 text-[11px] font-medium text-slate-500">
+        <Lock className="w-3 h-3" />
+        <span>{label}</span>
+      </div>
+    </div>
+  )
+}
+
+const GAMES = [
+  {
+    id: 'pindrop',
+    title: 'PinDrop',
+    badge: '10 Rondas',
+    description:
+      'Localiza capitales y monumentos en un mapa satelital mudo. Cuanto más cerca y rápido, más puntos.',
+    to: '/play/pindrop',
+    icon: MapPin,
+    accent: 'text-emerald-400',
+    badgeStyle: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
+    buttonStyle:
+      'bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950',
+    available: true,
+    preview: <PinDropPreview />,
+  },
+  {
+    id: 'capitals-quiz',
+    title: 'Capitales Express',
+    badge: 'Próximamente',
+    description:
+      'Pon a prueba tu memoria con preguntas rápidas de capitales y banderas de los 195 países.',
+    icon: Globe2,
+    accent: 'text-sky-400',
+    available: false,
+    preview: <ComingSoonPreview icon={Globe2} label="En desarrollo" />,
+  },
+  {
+    id: 'size-compare',
+    title: '¿Cuál es mayor?',
+    badge: 'Próximamente',
+    description:
+      'Compara dos países y adivina cuál tiene mayor superficie real superando la distorsión de Mercator.',
+    icon: Scale,
+    accent: 'text-amber-400',
+    available: false,
+    preview: <ComingSoonPreview icon={Scale} label="En desarrollo" />,
+  },
+]
 
 export default function HomeHub() {
   return (
-    <div className="max-w-3xl w-full mx-auto px-4 py-8">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight">Elige un modo</h1>
-        <p className="text-slate-400 mt-1">
-          Minijuegos rápidos de geografía.
+    <div className="flex-1 w-full max-w-6xl mx-auto px-4 py-8 sm:py-12">
+      <div className="text-center mb-10">
+        <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+          Elige un minijuego
+        </h1>
+        <p className="text-sm sm:text-base text-slate-400 mt-2">
+          Supera tu récord local y compite en el ranking global
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Link
-          to="/play/pindrop"
-          className="group p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500 transition-colors"
-        >
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-3">
-            <MapPin className="w-5 h-5" />
-          </div>
-          <h2 className="text-xl font-semibold group-hover:text-emerald-400 transition-colors">
-            PinDrop
-          </h2>
-          <p className="text-sm text-slate-400 mt-1">
-            Coloca el pin lo más cerca posible sobre un mapa sin etiquetas.
-          </p>
-        </Link>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {GAMES.map((game) => {
+          const Icon = game.icon
+          return (
+            <div
+              key={game.id}
+              className={`group flex flex-col rounded-3xl bg-slate-900/90 border border-slate-800 p-4 shadow-xl transition-all ${
+                game.available ? 'hover:border-emerald-500/40' : 'opacity-70'
+              }`}
+            >
+              {/* Preview visual arriba */}
+              {game.preview}
 
-        <div className="p-5 rounded-2xl bg-slate-900/40 border border-slate-800/60 opacity-60">
-          <div className="w-10 h-10 rounded-xl bg-slate-800 text-slate-400 flex items-center justify-center mb-3">
-            <Lock className="w-5 h-5" />
-          </div>
-          <h2 className="text-xl font-semibold">Próximamente</h2>
-          <p className="text-sm text-slate-400 mt-1">
-            Capitales, comparación de tamaños y más modos.
-          </p>
-        </div>
+              {/* Título y badge */}
+              <div className="flex items-center justify-between gap-2 mt-5 px-1">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Icon className={`w-5 h-5 shrink-0 ${game.accent}`} />
+                  <h2 className="text-xl font-bold text-white truncate">
+                    {game.title}
+                  </h2>
+                </div>
+                <span
+                  className={`shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
+                    game.available
+                      ? game.badgeStyle
+                      : 'bg-slate-800/80 text-slate-400 border-slate-700'
+                  }`}
+                >
+                  {game.badge}
+                </span>
+              </div>
+
+              {/* Descripción */}
+              <p className="mt-2.5 px-1 text-sm text-slate-400 leading-relaxed flex-1">
+                {game.description}
+              </p>
+
+              {/* Botón de acción */}
+              <div className="mt-5">
+                {game.available ? (
+                  <Link
+                    to={game.to}
+                    className={`w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl font-bold text-sm shadow-lg active:scale-[0.98] transition-all ${game.buttonStyle}`}
+                  >
+                    Jugar
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                ) : (
+                  <button
+                    disabled
+                    className="w-full py-3 px-4 rounded-2xl font-semibold text-sm bg-slate-800/70 text-slate-500 cursor-not-allowed"
+                  >
+                    Próximamente
+                  </button>
+                )}
+              </div>
+            </div>
+          )
+        })}
       </div>
     </div>
   )

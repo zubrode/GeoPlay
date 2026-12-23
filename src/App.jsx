@@ -1,5 +1,6 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import AppLayout from './components/layout/AppLayout'
+import LandingPage from './pages/LandingPage'
 import HomeHub from './pages/HomeHub'
 import PinDropGame from './games/pindrop/PinDropGame'
 
@@ -7,10 +8,13 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Pantalla de entrada sin cabecera */}
+        <Route path="/" element={<LandingPage />} />
+
+        {/* Resto de la app con el layout común */}
         <Route element={<AppLayout />}>
-          <Route path="/" element={<HomeHub />} />
+          <Route path="/hub" element={<HomeHub />} />
           <Route path="/play/pindrop" element={<PinDropGame />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
     </BrowserRouter>
