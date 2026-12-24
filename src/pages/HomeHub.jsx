@@ -1,10 +1,10 @@
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { MapPin, Lock, ArrowRight, Globe2, Scale } from 'lucide-react'
+import { MapPin, Lock, ArrowRight, Globe2, Scale, Trophy, X, Timer } from 'lucide-react'
 
 function PinDropPreview() {
   return (
     <div className="relative h-44 w-full overflow-hidden rounded-2xl bg-[#070d1d] border border-slate-800/80 flex items-center justify-center">
-      {/* Fondo de mapa satelital muy sutil */}
       <div
         className="absolute inset-0 bg-cover bg-center opacity-30 saturate-125 group-hover:scale-105 transition-transform duration-500"
         style={{
@@ -14,7 +14,6 @@ function PinDropPreview() {
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#070d1d] via-transparent to-[#070d1d]/40" />
 
-      {/* Línea geodésica curva conectando el pin del jugador con el objetivo */}
       <svg viewBox="0 0 260 120" className="relative z-10 w-full h-full">
         <path
           d="M 72 78 Q 130 22 188 54"
@@ -25,49 +24,72 @@ function PinDropPreview() {
           strokeLinecap="round"
           className="opacity-90"
         />
-
-        {/* Etiqueta de distancia / puntuación en medio de la curva */}
         <g transform="translate(130, 32)">
-          <rect
-            x="-30"
-            y="-12"
-            width="60"
-            height="22"
-            rx="11"
-            fill="#0f172a"
-            stroke="#334155"
-            strokeWidth="1"
-          />
-          <text
-            x="0"
-            y="3"
-            textAnchor="middle"
-            fill="#34d399"
-            fontSize="10"
-            fontWeight="700"
-            fontFamily="ui-monospace, monospace"
-          >
+          <rect x="-30" y="-12" width="60" height="22" rx="11" fill="#0f172a" stroke="#334155" strokeWidth="1" />
+          <text x="0" y="3" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="700" fontFamily="ui-monospace, monospace">
             +842 pts
           </text>
         </g>
-
-        {/* Pin del jugador (izquierda) */}
         <g transform="translate(72, 78)">
           <circle r="10" fill="#f43f5e" opacity="0.2" className="animate-ping" />
           <circle r="6" fill="#f43f5e" stroke="#0f172a" strokeWidth="2" />
         </g>
-
-        {/* Pin objetivo real (derecha) */}
         <g transform="translate(188, 54)">
           <circle r="12" fill="#10b981" opacity="0.22" />
           <circle r="6" fill="#10b981" stroke="#0f172a" strokeWidth="2" />
         </g>
       </svg>
 
-      {/* Mini tarjeta flotante arriba a la izquierda */}
       <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-[11px] font-medium text-slate-200 shadow-lg">
         <MapPin className="w-3 h-3 text-emerald-400" />
         <span>Tokio</span>
+      </div>
+    </div>
+  )
+}
+
+function CapitalsPreview() {
+  return (
+    <div className="relative h-44 w-full overflow-hidden rounded-2xl bg-[#070d1d] border border-slate-800/80 p-3 flex flex-col justify-between">
+      <div
+        className="absolute inset-0 bg-cover bg-center opacity-20 saturate-125 group-hover:scale-105 transition-transform duration-500"
+        style={{
+          backgroundImage:
+            "url('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/3/3/3')",
+        }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#070d1d] via-[#070d1d]/70 to-transparent" />
+
+      {/* Cabecera simulada */}
+      <div className="relative z-10 flex items-center justify-between">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-900/90 border border-slate-700 text-[10px] font-mono font-bold text-sky-300">
+          <Timer className="w-3 h-3" /> 60s
+        </span>
+        <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono font-bold text-emerald-300">
+          +1 pt
+        </span>
+      </div>
+
+      {/* País y pin */}
+      <div className="relative z-10 text-center my-auto">
+        <div className="text-[10px] uppercase tracking-wider text-slate-400">¿Capital de...?</div>
+        <div className="text-lg font-black text-white">Japón</div>
+      </div>
+
+      {/* 4 opciones simuladas */}
+      <div className="relative z-10 grid grid-cols-2 gap-1.5">
+        <div className="py-1 px-2 rounded-lg bg-slate-900/90 border border-slate-700/80 text-[10px] text-slate-300 text-center">
+          Osaka
+        </div>
+        <div className="py-1 px-2 rounded-lg bg-emerald-500/20 border border-emerald-400/70 text-[10px] text-emerald-300 font-bold text-center">
+          Tokio
+        </div>
+        <div className="py-1 px-2 rounded-lg bg-slate-900/90 border border-slate-700/80 text-[10px] text-slate-300 text-center">
+          Kioto
+        </div>
+        <div className="py-1 px-2 rounded-lg bg-slate-900/90 border border-slate-700/80 text-[10px] text-slate-300 text-center">
+          Nagoya
+        </div>
       </div>
     </div>
   )
@@ -106,13 +128,17 @@ const GAMES = [
   {
     id: 'capitals-quiz',
     title: 'Capitales Express',
-    badge: 'Próximamente',
+    badge: '60 Segundos',
     description:
-      'Pon a prueba tu memoria con preguntas rápidas de capitales y banderas de los 195 países.',
+      'Acierta todas las capitales posibles en 1 minuto con refuerzo visual en mapa. Modo fácil o difícil.',
+    to: '/play/capitals',
     icon: Globe2,
     accent: 'text-sky-400',
-    available: false,
-    preview: <ComingSoonPreview icon={Globe2} label="En desarrollo" />,
+    badgeStyle: 'bg-sky-500/10 text-sky-300 border-sky-500/30',
+    buttonStyle:
+      'bg-gradient-to-r from-sky-500 to-cyan-400 hover:from-sky-400 hover:to-cyan-300 text-slate-950',
+    available: true,
+    preview: <CapitalsPreview />,
   },
   {
     id: 'size-compare',
@@ -128,17 +154,59 @@ const GAMES = [
 ]
 
 export default function HomeHub() {
+  const [showScores, setShowScores] = useState(false)
+  const [scores, setScores] = useState({
+    pindropAll: 0,
+    pindropCapitals: 0,
+    pindropMonuments: 0,
+    capitalsEasy: 0,
+    capitalsHard: 0,
+  })
+
+  useEffect(() => {
+    const readScore = (key) => {
+      try {
+        const raw = localStorage.getItem(key)
+        if (!raw) return 0
+        const parsed = JSON.parse(raw)
+        return typeof parsed === 'object' ? parsed.score || 0 : Number(raw) || 0
+      } catch {
+        return Number(localStorage.getItem(key)) || 0
+      }
+    }
+
+    setScores({
+      pindropAll: readScore('geoplay_pindrop_record_all'),
+      pindropCapitals: readScore('geoplay_pindrop_record_capitals'),
+      pindropMonuments: readScore('geoplay_pindrop_record_monuments'),
+      capitalsEasy: readScore('geoplay_capitals_best_easy'),
+      capitalsHard: readScore('geoplay_capitals_best_hard'),
+    })
+  }, [showScores])
+
   return (
     <div className="flex-1 w-full max-w-6xl mx-auto px-4 py-8 sm:py-12">
-      <div className="text-center mb-10">
-        <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
-          Elige un minijuego
-        </h1>
-        <p className="text-sm sm:text-base text-slate-400 mt-2">
-          Supera tu récord local y compite en el ranking global
-        </p>
+      {/* Cabecera con botón de Mis Puntuaciones */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
+        <div className="text-center sm:text-left">
+          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+            Elige un minijuego
+          </h1>
+          <p className="text-sm sm:text-base text-slate-400 mt-1.5">
+            Supera tu récord local y compite en el ranking global
+          </p>
+        </div>
+
+        <button
+          onClick={() => setShowScores(true)}
+          className="self-center sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 text-sm font-semibold shadow-lg transition-colors"
+        >
+          <Trophy className="w-4 h-4" />
+          Mis puntuaciones
+        </button>
       </div>
 
+      {/* Grid de minijuegos */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {GAMES.map((game) => {
           const Icon = game.icon
@@ -149,16 +217,12 @@ export default function HomeHub() {
                 game.available ? 'hover:border-emerald-500/40' : 'opacity-70'
               }`}
             >
-              {/* Preview visual arriba */}
               {game.preview}
 
-              {/* Título y badge */}
               <div className="flex items-center justify-between gap-2 mt-5 px-1">
                 <div className="flex items-center gap-2 min-w-0">
                   <Icon className={`w-5 h-5 shrink-0 ${game.accent}`} />
-                  <h2 className="text-xl font-bold text-white truncate">
-                    {game.title}
-                  </h2>
+                  <h2 className="text-xl font-bold text-white truncate">{game.title}</h2>
                 </div>
                 <span
                   className={`shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
@@ -171,12 +235,10 @@ export default function HomeHub() {
                 </span>
               </div>
 
-              {/* Descripción */}
               <p className="mt-2.5 px-1 text-sm text-slate-400 leading-relaxed flex-1">
                 {game.description}
               </p>
 
-              {/* Botón de acción */}
               <div className="mt-5">
                 {game.available ? (
                   <Link
@@ -199,6 +261,80 @@ export default function HomeHub() {
           )
         })}
       </div>
+
+      {/* Modal de Mis Puntuaciones */}
+      {showScores && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setShowScores(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-3xl bg-slate-900 border border-slate-800 p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-5">
+              <div className="flex items-center gap-2 text-amber-400 font-bold text-lg">
+                <Trophy className="w-5 h-5" />
+                <span>Mis récords locales</span>
+              </div>
+              <button
+                onClick={() => setShowScores(false)}
+                className="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">
+                  PinDrop
+                </h3>
+                <div className="grid grid-cols-3 gap-2 text-center">
+                  <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                    <div className="text-[11px] text-slate-400">Todo</div>
+                    <div className="font-mono font-bold text-white text-sm mt-0.5">
+                      {scores.pindropAll}
+                    </div>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                    <div className="text-[11px] text-slate-400">Capitales</div>
+                    <div className="font-mono font-bold text-white text-sm mt-0.5">
+                      {scores.pindropCapitals}
+                    </div>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                    <div className="text-[11px] text-slate-400">Monumentos</div>
+                    <div className="font-mono font-bold text-white text-sm mt-0.5">
+                      {scores.pindropMonuments}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-sky-400 mb-2">
+                  Capitales Express
+                </h3>
+                <div className="grid grid-cols-2 gap-2 text-center">
+                  <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                    <div className="text-[11px] text-slate-400">Modo Fácil</div>
+                    <div className="font-mono font-bold text-white text-sm mt-0.5">
+                      {scores.capitalsEasy} aciertos
+                    </div>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                    <div className="text-[11px] text-slate-400">Modo Difícil</div>
+                    <div className="font-mono font-bold text-white text-sm mt-0.5">
+                      {scores.capitalsHard} aciertos
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

@@ -3,6 +3,7 @@ import AppLayout from './components/layout/AppLayout'
 import LandingPage from './pages/LandingPage'
 import HomeHub from './pages/HomeHub'
 import PinDropGame from './games/pindrop/PinDropGame'
+import CapitalsGame from './games/capitals/CapitalsGame'
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
         <Route element={<AppLayout />}>
           <Route path="/hub" element={<HomeHub />} />
           <Route path="/play/pindrop" element={<PinDropGame />} />
+          <Route path="/play/capitals" element={<CapitalsGame />} />
         </Route>
       </Routes>
     </BrowserRouter>

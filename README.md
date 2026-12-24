@@ -1,6 +1,6 @@
 # 🌍 GeoPlay
 
-**GeoPlay** es una aplicación web *Mobile-First* que funciona como una suite de minijuegos rápidos de geografía. Está construida con una arquitectura modular para añadir nuevos modos de juego reutilizando los mismos datasets.
+**GeoPlay** es una aplicación web *Mobile-First* que funciona como una suite de minijuegos rápidos de geografía. Está construida con una arquitectura modular para añadir nuevos modos de juego reutilizando los mismos datasets y la misma infraestructura de ranking.
 
 ## 🎮 Minijuegos disponibles
 
@@ -12,14 +12,24 @@ Inspirado en el clásico *Ovi Maps Challenge*, el objetivo es localizar ciudades
 - **Puntuación exponencial** basada en la distancia real (fórmula de Haversine) y trazado de línea curva geodésica con soporte para el antimeridiano ($\pm 180^\circ$).
 - **Temporizador global** con bonus de velocidad (+500 pts si terminas en menos de 60 segundos) y pausa automática entre rondas.
 - **Ranking global (Top 10 por modo)** compartido en tiempo real mediante Supabase, con desempate por tiempo.
-- **Récords locales** independientes por modo guardados en `localStorage`.
+- **Récords locales** independientes por modo guardados en `localStorage` (`geoplay_pindrop_record_*`).
+
+### Capitales Express
+Minijuego contrarreloj en el que tienes **60 segundos** para acertar el mayor número posible de capitales del mundo (+1 punto por acierto).
+
+- **Dos modos de juego:**
+  - *Fácil:* 4 opciones por cada país.
+  - *Difícil:* escribir el nombre de la capital (ignora mayúsculas, tildes y espacios extra).
+- **Refuerzo visual en mapa:** mini-mapa satelital mudo (`CapitalMap`) centrado en el país con un pin animado en la capital.
+- **Ranking global (Top 10 por modo)** reutilizando la tabla `leaderboard` de Supabase con los tags `capitals_easy` y `capitals_hard`.
+- **Récords locales** independientes por modo guardados en `localStorage` (`geoplay_capitals_best_*`).
 
 ## 🛠️ Stack técnico
 
 - **Frontend:** React + Vite + React Router
 - **Estilos:** Tailwind CSS
 - **Mapas:** Leaflet (`react-leaflet`) con teselas satelitales *Esri World Imagery*
-- **Base de datos / Ranking:** Supabase (PostgreSQL con políticas RLS públicas)
+- **Base de datos / Ranking:** Supabase (PostgreSQL con tabla `leaderboard` compartida y políticas RLS públicas)
 - **Iconos:** Lucide React
 - **Despliegue:** Vercel
 
@@ -54,10 +64,14 @@ GeoPlay/
 │   ├── components/
 │   │   ├── layout/
 │   │   │   └── AppLayout.jsx      # Shell común (cabecera y navegación al Hub)
-│   │   └── ui/                    # Componentes reutilizables (futuros botones, modales, etc.)
+│   │   └── ui/                    # Componentes reutilizables
 │   ├── data/
 │   │   └── locations.json         # Dataset maestro: 195 capitales + 200 monumentos
 │   ├── games/
+│   │   ├── capitals/
+│   │   │   ├── CapitalsGame.jsx   # Lógica 60s, modos fácil/difícil, récords y ranking
+│   │   │   └── components/
+│   │   │       └── CapitalMap.jsx # Mini-mapa Leaflet mudo de refuerzo visual
 │   │   └── pindrop/
 │   │       ├── PinDropGame.jsx    # Selector de modo, rondas, temporizador, récord y resumen
 │   │       ├── components/
@@ -65,13 +79,13 @@ GeoPlay/
 │   │       │   └── Leaderboard.jsx# Componente Top 10 global conectado a Supabase
 │   │       └── utils/
 │   │           └── geoMath.js     # Haversine, puntuación exponencial y geodésica con fix ±180°
-│   ├── hooks/                     # Hooks personalizados (ej. useLocalStorage)
+│   ├── hooks/                     # Hooks personalizados
 │   ├── lib/
 │   │   └── supabase.js            # Cliente de Supabase y helpers (fetchLeaderboard, submitScore)
 │   ├── pages/
 │   │   ├── LandingPage.jsx        # Pantalla de bienvenida con mapamundi 2x2 y brújula animada
-│   │   └── HomeHub.jsx            # Menú de selección de minijuegos con tarjetas y previews
-│   ├── App.jsx                    # Enrutado principal (/, /hub, /play/pindrop)
+│   │   └── HomeHub.jsx            # Menú de minijuegos con previews y modal "Mis puntuaciones"
+│   ├── App.jsx                    # Enrutado principal (/, /hub, /play/pindrop, /play/capitals)
 │   ├── index.css                  # Configuración de Tailwind CSS
 │   └── main.jsx                   # Punto de entrada (incluye leaflet.css)
 ├── .env.local                     # Variables de entorno locales (ignorado en Git)
@@ -103,8 +117,10 @@ GeoPlay/
   - Ranking global compartido con Supabase (Top 10 por modo con RLS)
   - Pantalla de entrada inmersiva (`LandingPage`) con mapamundi completo y brújula SVG
   - Rediseño del `HomeHub` con tarjetas y mini-previews visuales
-- [ ] **Fase 4 — PWA y expansión de la suite**
+- [x] **Fase 4 — Expansión de la suite (en progreso)**
+  - Nuevo minijuego: **Capitales Express** (60 s, 2 modos, mini-mapa `CapitalMap` y ranking compartido)
+  - Modal **Mis puntuaciones** en `HomeHub` con récords locales por minijuego y modo
+- [ ] **Próximos pasos**
   - Configuración PWA (`manifest.json`, service worker e iconos) para instalar en móvil
-  - Nuevo minijuego: Capitales Express (reutilizando `locations.json`)
-  - Nuevo minijuego: ¿Cuál es mayor? (comparador de tamaños de países con `countries.json`)
+  - Nuevo minijuego: **¿Cuál es mayor?** (comparador de tamaños de países con `countries.json`)
   - Modo *Difícil* / filtros por región (Europa, Asia, América, África, Oceanía)
