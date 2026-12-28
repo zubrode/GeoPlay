@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Timer,
@@ -13,7 +13,7 @@ import {
   ListChecks,
   Loader2,
 } from 'lucide-react'
-import locationsData from '../../data/locations.json'
+import capitalsData from '../../data/capitals.json'
 import { fetchLeaderboard, submitScore } from '../../lib/supabase'
 import CapitalMap from './components/CapitalMap'
 
@@ -36,11 +36,28 @@ function shuffle(arr) {
   return copy
 }
 
+function pickRandomCapital(capitalsList, currentUsed = []) {
+  let pool = capitalsList.filter((c) => !currentUsed.includes(c.id ?? c.name))
+  let nextUsed = currentUsed
+  if (pool.length === 0) {
+    pool = capitalsList
+    nextUsed = []
+  }
+  const picked = pool[Math.floor(Math.random() * pool.length)]
+  const pickedKey = picked.id ?? picked.name
+  const distractors = shuffle(
+    capitalsList.filter((c) => (c.id ?? c.name) !== pickedKey)
+  ).slice(0, 3)
+
+  return {
+    picked,
+    nextUsedIds: [...nextUsed, pickedKey],
+    options: shuffle([picked, ...distractors]),
+  }
+}
+
 export default function CapitalsGame() {
-  const capitals = useMemo(
-    () => locationsData.filter((loc) => loc.category === 'capital' || loc.type === 'capital'),
-    []
-  )
+  const capitals = capitalsData
 
   const [mode, setMode] = useState(null) // 'easy' | 'hard'
   const [status, setStatus] = useState('menu') // 'menu' | 'playing' | 'finished'
@@ -51,7 +68,10 @@ export default function CapitalsGame() {
   const [inputValue, setInputValue] = useState('')
   const [feedback, setFeedback] = useState(null)
   const [usedIds, setUsedIds] = useState([])
-  const [bestScore, setBestScore] = useState({ easy: 0, hard: 0 })
+  const [bestScore, setBestScore] = useState(() => ({
+    easy: Number(localStorage.getItem('geoplay_capitals_best_easy') || 0),
+    hard: Number(localStorage.getItem('geoplay_capitals_best_hard') || 0),
+  }))
 
   // Estados para Supabase
   const [playerName, setPlayerName] = useState(
@@ -66,23 +86,44 @@ export default function CapitalsGame() {
   const inputRef = useRef(null)
   const feedbackTimeoutRef = useRef(null)
 
-  useEffect(() => {
-    const easy = Number(localStorage.getItem('geoplay_capitals_best_easy') || 0)
-    const hard = Number(localStorage.getItem('geoplay_capitals_best_hard') || 0)
-    setBestScore({ easy, hard })
+  const loadLeaderboard = useCallback(async (selectedMode) => {
+    setLoadingBoard(true)
+    const boardMode = `capitals_${selectedMode}` // 'capitals_easy' o 'capitals_hard'
+    const { data } = await fetchLeaderboard(boardMode)
+    setLeaderboard(data || [])
+    setLoadingBoard(false)
   }, [])
+
+  const finishGame = useCallback(() => {
+    clearTimeout(feedbackTimeoutRef.current)
+    setStatus('finished')
+    if (mode) {
+      const storageKey = `geoplay_capitals_best_${mode}`
+      const prev = Number(localStorage.getItem(storageKey) || 0)
+      if (score > prev) {
+        localStorage.setItem(storageKey, String(score))
+        setBestScore((b) => ({ ...b, [mode]: score }))
+      }
+      loadLeaderboard(mode)
+    }
+  }, [mode, score, loadLeaderboard])
 
   useEffect(() => {
     if (status !== 'playing') return
-    if (timeLeft <= 0) {
-      finishGame()
-      return
-    }
+
     const id = setInterval(() => {
-      setTimeLeft((t) => Math.max(0, t - 1))
+      setTimeLeft((t) => {
+        if (t <= 1) {
+          clearInterval(id)
+          setTimeout(() => finishGame(), 0)
+          return 0
+        }
+        return t - 1
+      })
     }, 1000)
+
     return () => clearInterval(id)
-  }, [status, timeLeft])
+  }, [status, finishGame])
 
   useEffect(() => {
     if (status === 'playing' && mode === 'hard' && !feedback) {
@@ -90,32 +131,16 @@ export default function CapitalsGame() {
     }
   }, [status, mode, current, feedback])
 
-  async function loadLeaderboard(selectedMode) {
-    setLoadingBoard(true)
-    const boardMode = `capitals_${selectedMode}` // 'capitals_easy' o 'capitals_hard'
-    const { data } = await fetchLeaderboard(boardMode)
-    setLeaderboard(data || [])
-    setLoadingBoard(false)
-  }
-
   function getNextQuestion(currentUsed = []) {
-    let pool = capitals.filter((c) => !currentUsed.includes(c.id ?? c.name))
-    let nextUsed = currentUsed
-    if (pool.length === 0) {
-      pool = capitals
-      nextUsed = []
-    }
-    const picked = pool[Math.floor(Math.random() * pool.length)]
-    const pickedKey = picked.id ?? picked.name
+    const { picked, nextUsedIds, options: nextOptions } = pickRandomCapital(
+      capitals,
+      currentUsed
+    )
     setCurrent(picked)
-    setUsedIds([...nextUsed, pickedKey])
+    setUsedIds(nextUsedIds)
     setInputValue('')
     setFeedback(null)
-
-    const distractors = shuffle(
-      capitals.filter((c) => (c.id ?? c.name) !== pickedKey)
-    ).slice(0, 3)
-    setOptions(shuffle([picked, ...distractors]))
+    setOptions(nextOptions)
   }
 
   function startGame(selectedMode) {
@@ -128,20 +153,6 @@ export default function CapitalsGame() {
     setSubmitError(null)
     setStatus('playing')
     getNextQuestion([])
-  }
-
-  function finishGame() {
-    clearTimeout(feedbackTimeoutRef.current)
-    setStatus('finished')
-    if (mode) {
-      const storageKey = `geoplay_capitals_best_${mode}`
-      const prev = Number(localStorage.getItem(storageKey) || 0)
-      if (score > prev) {
-        localStorage.setItem(storageKey, String(score))
-        setBestScore((b) => ({ ...b, [mode]: score }))
-      }
-      loadLeaderboard(mode)
-    }
   }
 
   async function handleSaveScore(e) {

@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Trophy, RotateCcw, Home, Clock, Zap, Globe, Landmark, Building2, Play, Send, Check } from 'lucide-react'
-import locations from '../../data/locations.json'
+import capitalsData from '../../data/capitals.json'
+import landmarksData from '../../data/landmarks.json'
 import GameMap from './components/GameMap'
 import Leaderboard from './components/Leaderboard'
 import { calculateHaversineDistance, calculateScore } from './utils/geoMath'
@@ -49,9 +50,11 @@ function getSavedBestRecord(mode) {
 
 function getShuffledLocations(mode) {
   const pool =
-    mode === 'all'
-      ? locations
-      : locations.filter((loc) => loc.category === mode)
+    mode === 'capital'
+      ? capitalsData
+      : mode === 'landmark'
+        ? landmarksData
+        : [...capitalsData, ...landmarksData]
 
   return [...pool].sort(() => Math.random() - 0.5).slice(0, TOTAL_ROUNDS)
 }

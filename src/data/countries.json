@@ -1,0 +1,1952 @@
+[
+  {
+    "code": "es",
+    "name": "España",
+    "capital": "Madrid",
+    "region": "europe",
+    "population": 46796540,
+    "area": 505992,
+    "lat": 40.4168,
+    "lng": -3.7038
+  },
+  {
+    "code": "af",
+    "name": "Afganistán",
+    "capital": "Kabul",
+    "region": "asia",
+    "population": 37172386,
+    "area": 652230,
+    "lat": 34.5553,
+    "lng": 69.2075
+  },
+  {
+    "code": "al",
+    "name": "Albania",
+    "capital": "Tirana",
+    "region": "europe",
+    "population": 2866376,
+    "area": 28748,
+    "lat": 41.3275,
+    "lng": 19.8187
+  },
+  {
+    "code": "de",
+    "name": "Alemania",
+    "capital": "Berlín",
+    "region": "europe",
+    "population": 82905782,
+    "area": 357114,
+    "lat": 52.52,
+    "lng": 13.405
+  },
+  {
+    "code": "ad",
+    "name": "Andorra",
+    "capital": "Andorra la Vieja",
+    "region": "europe",
+    "population": 77006,
+    "area": 468,
+    "lat": 42.5063,
+    "lng": 1.5218
+  },
+  {
+    "code": "ao",
+    "name": "Angola",
+    "capital": "Luanda",
+    "region": "africa",
+    "population": 30809762,
+    "area": 1246700,
+    "lat": -8.839,
+    "lng": 13.2894
+  },
+  {
+    "code": "ag",
+    "name": "Antigua y Barbuda",
+    "capital": "Saint John's",
+    "region": "americas",
+    "population": 96286,
+    "area": 442,
+    "lat": 17.1274,
+    "lng": -61.8468
+  },
+  {
+    "code": "sa",
+    "name": "Arabia Saudita",
+    "capital": "Riad",
+    "region": "asia",
+    "population": 33699947,
+    "area": 2149690,
+    "lat": 24.7136,
+    "lng": 46.6753
+  },
+  {
+    "code": "dz",
+    "name": "Argelia",
+    "capital": "Argel",
+    "region": "africa",
+    "population": 42228429,
+    "area": 2381741,
+    "lat": 36.7538,
+    "lng": 3.0588
+  },
+  {
+    "code": "ar",
+    "name": "Argentina",
+    "capital": "Buenos Aires",
+    "region": "americas",
+    "population": 44494502,
+    "area": 2780400,
+    "lat": -34.6037,
+    "lng": -58.3816
+  },
+  {
+    "code": "am",
+    "name": "Armenia",
+    "capital": "Ereván",
+    "region": "asia",
+    "population": 2951776,
+    "area": 29743,
+    "lat": 40.1792,
+    "lng": 44.4991
+  },
+  {
+    "code": "au",
+    "name": "Australia",
+    "capital": "Canberra",
+    "region": "oceania",
+    "population": 24982688,
+    "area": 7692024,
+    "lat": -35.2809,
+    "lng": 149.13
+  },
+  {
+    "code": "at",
+    "name": "Austria",
+    "capital": "Viena",
+    "region": "europe",
+    "population": 8840521,
+    "area": 83871,
+    "lat": 48.2082,
+    "lng": 16.3738
+  },
+  {
+    "code": "az",
+    "name": "Azerbaiyán",
+    "capital": "Bakú",
+    "region": "asia",
+    "population": 9939800,
+    "area": 86600,
+    "lat": 40.4093,
+    "lng": 49.8671
+  },
+  {
+    "code": "bs",
+    "name": "Bahamas",
+    "capital": "Nasáu",
+    "region": "americas",
+    "population": 385640,
+    "area": 13943,
+    "lat": 25.0443,
+    "lng": -77.3504
+  },
+  {
+    "code": "bd",
+    "name": "Bangladés",
+    "capital": "Daca",
+    "region": "asia",
+    "population": 161356039,
+    "area": 147570,
+    "lat": 23.8103,
+    "lng": 90.4125
+  },
+  {
+    "code": "bb",
+    "name": "Barbados",
+    "capital": "Bridgetown",
+    "region": "americas",
+    "population": 286641,
+    "area": 430,
+    "lat": 13.0969,
+    "lng": -59.6145
+  },
+  {
+    "code": "bh",
+    "name": "Baréin",
+    "capital": "Manama",
+    "region": "asia",
+    "population": 1569439,
+    "area": 765,
+    "lat": 26.2285,
+    "lng": 50.586
+  },
+  {
+    "code": "be",
+    "name": "Bélgica",
+    "capital": "Bruselas",
+    "region": "europe",
+    "population": 11433256,
+    "area": 30528,
+    "lat": 50.8503,
+    "lng": 4.3517
+  },
+  {
+    "code": "bz",
+    "name": "Belice",
+    "capital": "Belmopán",
+    "region": "americas",
+    "population": 383071,
+    "area": 22966,
+    "lat": 17.251,
+    "lng": -88.759
+  },
+  {
+    "code": "bj",
+    "name": "Benín",
+    "capital": "Porto Novo",
+    "region": "africa",
+    "population": 11485048,
+    "area": 112622,
+    "lat": 6.4969,
+    "lng": 2.6289
+  },
+  {
+    "code": "by",
+    "name": "Bielorrusia",
+    "capital": "Minsk",
+    "region": "europe",
+    "population": 9483499,
+    "area": 207600,
+    "lat": 53.9045,
+    "lng": 27.5615
+  },
+  {
+    "code": "mm",
+    "name": "Birmania (Myanmar)",
+    "capital": "Naipyidó",
+    "region": "asia",
+    "population": 53708395,
+    "area": 676578,
+    "lat": 19.7633,
+    "lng": 96.0785
+  },
+  {
+    "code": "bo",
+    "name": "Bolivia",
+    "capital": "Sucre",
+    "region": "americas",
+    "population": 11353142,
+    "area": 1098581,
+    "lat": -19.0196,
+    "lng": -65.2619
+  },
+  {
+    "code": "ba",
+    "name": "Bosnia y Herzegovina",
+    "capital": "Sarajevo",
+    "region": "europe",
+    "population": 3323929,
+    "area": 51209,
+    "lat": 43.8563,
+    "lng": 18.4131
+  },
+  {
+    "code": "bw",
+    "name": "Botsuana",
+    "capital": "Gaborone",
+    "region": "africa",
+    "population": 2254126,
+    "area": 582000,
+    "lat": -24.6282,
+    "lng": 25.9231
+  },
+  {
+    "code": "br",
+    "name": "Brasil",
+    "capital": "Brasilia",
+    "region": "americas",
+    "population": 209469333,
+    "area": 8515767,
+    "lat": -15.7975,
+    "lng": -47.8919
+  },
+  {
+    "code": "bn",
+    "name": "Brunéi",
+    "capital": "Bandar Seri Begawan",
+    "region": "asia",
+    "population": 428962,
+    "area": 5765,
+    "lat": 4.9031,
+    "lng": 114.9398
+  },
+  {
+    "code": "bg",
+    "name": "Bulgaria",
+    "capital": "Sofía",
+    "region": "europe",
+    "population": 7025037,
+    "area": 110879,
+    "lat": 42.6977,
+    "lng": 23.3219
+  },
+  {
+    "code": "bf",
+    "name": "Burkina Faso",
+    "capital": "Uagadugú",
+    "region": "africa",
+    "population": 19751535,
+    "area": 272967,
+    "lat": 12.3714,
+    "lng": -1.5197
+  },
+  {
+    "code": "bi",
+    "name": "Burundi",
+    "capital": "Gitega",
+    "region": "africa",
+    "population": 11175378,
+    "area": 27834,
+    "lat": -3.4264,
+    "lng": 29.9308
+  },
+  {
+    "code": "bt",
+    "name": "Bután",
+    "capital": "Timbu",
+    "region": "asia",
+    "population": 754394,
+    "area": 38394,
+    "lat": 27.4712,
+    "lng": 89.6339
+  },
+  {
+    "code": "cv",
+    "name": "Cabo Verde",
+    "capital": "Praia",
+    "region": "africa",
+    "population": 555987,
+    "area": 4033,
+    "lat": 14.933,
+    "lng": -23.5133
+  },
+  {
+    "code": "kh",
+    "name": "Camboya",
+    "capital": "Nom Pen",
+    "region": "asia",
+    "population": 16249798,
+    "area": 181035,
+    "lat": 11.5564,
+    "lng": 104.9282
+  },
+  {
+    "code": "cm",
+    "name": "Camerún",
+    "capital": "Yaundé",
+    "region": "africa",
+    "population": 25216237,
+    "area": 475442,
+    "lat": 3.848,
+    "lng": 11.5021
+  },
+  {
+    "code": "ca",
+    "name": "Canadá",
+    "capital": "Ottawa",
+    "region": "americas",
+    "population": 37057765,
+    "area": 9984670,
+    "lat": 45.4215,
+    "lng": -75.6972
+  },
+  {
+    "code": "qa",
+    "name": "Catar",
+    "capital": "Doha",
+    "region": "asia",
+    "population": 2781677,
+    "area": 11586,
+    "lat": 25.2854,
+    "lng": 51.531
+  },
+  {
+    "code": "td",
+    "name": "Chad",
+    "capital": "Yamena",
+    "region": "africa",
+    "population": 15477751,
+    "area": 1284000,
+    "lat": 12.1348,
+    "lng": 15.0557
+  },
+  {
+    "code": "cl",
+    "name": "Chile",
+    "capital": "Santiago",
+    "region": "americas",
+    "population": 18729160,
+    "area": 756102,
+    "lat": -33.4489,
+    "lng": -70.6693
+  },
+  {
+    "code": "cn",
+    "name": "China",
+    "capital": "Pekín",
+    "region": "asia",
+    "population": 1392730000,
+    "area": 9706961,
+    "lat": 39.9042,
+    "lng": 116.4074
+  },
+  {
+    "code": "cy",
+    "name": "Chipre",
+    "capital": "Nicosia",
+    "region": "europe",
+    "population": 1189265,
+    "area": 9251,
+    "lat": 35.1856,
+    "lng": 33.3823
+  },
+  {
+    "code": "va",
+    "name": "Ciudad del Vaticano",
+    "capital": "Ciudad del Vaticano",
+    "region": "europe",
+    "population": 825,
+    "area": 0,
+    "lat": 41.9029,
+    "lng": 12.4534
+  },
+  {
+    "code": "co",
+    "name": "Colombia",
+    "capital": "Bogotá",
+    "region": "americas",
+    "population": 49648685,
+    "area": 1141748,
+    "lat": 4.711,
+    "lng": -74.0721
+  },
+  {
+    "code": "km",
+    "name": "Comoras",
+    "capital": "Moroni",
+    "region": "africa",
+    "population": 832322,
+    "area": 1862,
+    "lat": -11.7172,
+    "lng": 43.2473
+  },
+  {
+    "code": "kp",
+    "name": "Corea del Norte",
+    "capital": "Pionyang",
+    "region": "asia",
+    "population": 25549819,
+    "area": 120538,
+    "lat": 39.0392,
+    "lng": 125.7625
+  },
+  {
+    "code": "kr",
+    "name": "Corea del Sur",
+    "capital": "Seúl",
+    "region": "asia",
+    "population": 51606633,
+    "area": 100210,
+    "lat": 37.5665,
+    "lng": 126.978
+  },
+  {
+    "code": "ci",
+    "name": "Costa de Marfil",
+    "capital": "Yamusukro",
+    "region": "africa",
+    "population": 25069229,
+    "area": 322463,
+    "lat": 6.8276,
+    "lng": -5.2893
+  },
+  {
+    "code": "cr",
+    "name": "Costa Rica",
+    "capital": "San José",
+    "region": "americas",
+    "population": 4999441,
+    "area": 51100,
+    "lat": 9.9281,
+    "lng": -84.0907
+  },
+  {
+    "code": "hr",
+    "name": "Croacia",
+    "capital": "Zagreb",
+    "region": "europe",
+    "population": 4087843,
+    "area": 56594,
+    "lat": 45.815,
+    "lng": 15.9819
+  },
+  {
+    "code": "cu",
+    "name": "Cuba",
+    "capital": "La Habana",
+    "region": "americas",
+    "population": 11338138,
+    "area": 109884,
+    "lat": 23.1136,
+    "lng": -82.3666
+  },
+  {
+    "code": "dk",
+    "name": "Dinamarca",
+    "capital": "Copenhague",
+    "region": "europe",
+    "population": 5793636,
+    "area": 43094,
+    "lat": 55.6761,
+    "lng": 12.5683
+  },
+  {
+    "code": "dm",
+    "name": "Dominica",
+    "capital": "Roseau",
+    "region": "americas",
+    "population": 71625,
+    "area": 751,
+    "lat": 15.3092,
+    "lng": -61.3794
+  },
+  {
+    "code": "ec",
+    "name": "Ecuador",
+    "capital": "Quito",
+    "region": "americas",
+    "population": 17084357,
+    "area": 276841,
+    "lat": -0.1807,
+    "lng": -78.4678
+  },
+  {
+    "code": "eg",
+    "name": "Egipto",
+    "capital": "El Cairo",
+    "region": "africa",
+    "population": 98423595,
+    "area": 1002450,
+    "lat": 30.0444,
+    "lng": 31.2357
+  },
+  {
+    "code": "sv",
+    "name": "El Salvador",
+    "capital": "San Salvador",
+    "region": "americas",
+    "population": 6420744,
+    "area": 21041,
+    "lat": 13.6929,
+    "lng": -89.2182
+  },
+  {
+    "code": "ae",
+    "name": "Emiratos Árabes Unidos",
+    "capital": "Abu Dabi",
+    "region": "asia",
+    "population": 9630959,
+    "area": 83600,
+    "lat": 24.4539,
+    "lng": 54.3773
+  },
+  {
+    "code": "er",
+    "name": "Eritrea",
+    "capital": "Asmara",
+    "region": "africa",
+    "population": 6213972,
+    "area": 117600,
+    "lat": 15.3229,
+    "lng": 38.9251
+  },
+  {
+    "code": "sk",
+    "name": "Eslovaquia",
+    "capital": "Bratislava",
+    "region": "europe",
+    "population": 5446771,
+    "area": 49037,
+    "lat": 48.1486,
+    "lng": 17.1077
+  },
+  {
+    "code": "si",
+    "name": "Eslovenia",
+    "capital": "Liubliana",
+    "region": "europe",
+    "population": 2073894,
+    "area": 20273,
+    "lat": 46.0569,
+    "lng": 14.5058
+  },
+  {
+    "code": "us",
+    "name": "Estados Unidos",
+    "capital": "Washington D. C.",
+    "region": "americas",
+    "population": 326687501,
+    "area": 9372610,
+    "lat": 38.9072,
+    "lng": -77.0369
+  },
+  {
+    "code": "ee",
+    "name": "Estonia",
+    "capital": "Tallin",
+    "region": "europe",
+    "population": 1321977,
+    "area": 45227,
+    "lat": 59.437,
+    "lng": 24.7536
+  },
+  {
+    "code": "et",
+    "name": "Etiopía",
+    "capital": "Adís Abeba",
+    "region": "africa",
+    "population": 109224559,
+    "area": 1104300,
+    "lat": 9.032,
+    "lng": 38.7469
+  },
+  {
+    "code": "ph",
+    "name": "Filipinas",
+    "capital": "Manila",
+    "region": "asia",
+    "population": 106651922,
+    "area": 342353,
+    "lat": 14.5995,
+    "lng": 120.9842
+  },
+  {
+    "code": "fi",
+    "name": "Finlandia",
+    "capital": "Helsinki",
+    "region": "europe",
+    "population": 5515525,
+    "area": 338424,
+    "lat": 60.1699,
+    "lng": 24.9384
+  },
+  {
+    "code": "fj",
+    "name": "Fiyi",
+    "capital": "Suva",
+    "region": "oceania",
+    "population": 929766,
+    "area": 18272,
+    "lat": -18.1416,
+    "lng": 178.4419
+  },
+  {
+    "code": "fr",
+    "name": "Francia",
+    "capital": "París",
+    "region": "europe",
+    "population": 66977107,
+    "area": 551695,
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  {
+    "code": "ga",
+    "name": "Gabón",
+    "capital": "Libreville",
+    "region": "africa",
+    "population": 2119275,
+    "area": 267668,
+    "lat": 0.4162,
+    "lng": 9.4673
+  },
+  {
+    "code": "gm",
+    "name": "Gambia",
+    "capital": "Banjul",
+    "region": "africa",
+    "population": 2280102,
+    "area": 10689,
+    "lat": 13.4549,
+    "lng": -16.579
+  },
+  {
+    "code": "ge",
+    "name": "Georgia",
+    "capital": "Tiflis",
+    "region": "asia",
+    "population": 3726549,
+    "area": 69700,
+    "lat": 41.7151,
+    "lng": 44.8271
+  },
+  {
+    "code": "gh",
+    "name": "Ghana",
+    "capital": "Acra",
+    "region": "africa",
+    "population": 29767108,
+    "area": 238533,
+    "lat": 5.6037,
+    "lng": -0.187
+  },
+  {
+    "code": "gd",
+    "name": "Granada",
+    "capital": "Saint George's",
+    "region": "americas",
+    "population": 111454,
+    "area": 344,
+    "lat": 12.0561,
+    "lng": -61.7488
+  },
+  {
+    "code": "gr",
+    "name": "Grecia",
+    "capital": "Atenas",
+    "region": "europe",
+    "population": 10731726,
+    "area": 131990,
+    "lat": 37.9838,
+    "lng": 23.7275
+  },
+  {
+    "code": "gt",
+    "name": "Guatemala",
+    "capital": "Ciudad de Guatemala",
+    "region": "americas",
+    "population": 17247807,
+    "area": 108889,
+    "lat": 14.6349,
+    "lng": -90.5069
+  },
+  {
+    "code": "gn",
+    "name": "Guinea",
+    "capital": "Conakri",
+    "region": "africa",
+    "population": 12414318,
+    "area": 245857,
+    "lat": 9.6412,
+    "lng": -13.5784
+  },
+  {
+    "code": "gq",
+    "name": "Guinea Ecuatorial",
+    "capital": "Malabo",
+    "region": "africa",
+    "population": 1308974,
+    "area": 28051,
+    "lat": 3.7504,
+    "lng": 8.7371
+  },
+  {
+    "code": "gw",
+    "name": "Guinea-Bisáu",
+    "capital": "Bisáu",
+    "region": "africa",
+    "population": 1874309,
+    "area": 36125,
+    "lat": 11.8636,
+    "lng": -15.5977
+  },
+  {
+    "code": "gy",
+    "name": "Guyana",
+    "capital": "Georgetown",
+    "region": "americas",
+    "population": 779004,
+    "area": 214969,
+    "lat": 6.8013,
+    "lng": -58.1551
+  },
+  {
+    "code": "ht",
+    "name": "Haití",
+    "capital": "Puerto Príncipe",
+    "region": "americas",
+    "population": 11123176,
+    "area": 27750,
+    "lat": 18.5944,
+    "lng": -72.3074
+  },
+  {
+    "code": "hn",
+    "name": "Honduras",
+    "capital": "Tegucigalpa",
+    "region": "americas",
+    "population": 9587522,
+    "area": 112492,
+    "lat": 14.0723,
+    "lng": -87.1921
+  },
+  {
+    "code": "hu",
+    "name": "Hungría",
+    "capital": "Budapest",
+    "region": "europe",
+    "population": 9775564,
+    "area": 93028,
+    "lat": 47.4979,
+    "lng": 19.0402
+  },
+  {
+    "code": "in",
+    "name": "India",
+    "capital": "Nueva Delhi",
+    "region": "asia",
+    "population": 1352617328,
+    "area": 3287590,
+    "lat": 28.6139,
+    "lng": 77.209
+  },
+  {
+    "code": "id",
+    "name": "Indonesia",
+    "capital": "Yakarta",
+    "region": "asia",
+    "population": 267663435,
+    "area": 1904569,
+    "lat": -6.2088,
+    "lng": 106.8456
+  },
+  {
+    "code": "iq",
+    "name": "Irak",
+    "capital": "Bagdad",
+    "region": "asia",
+    "population": 38433600,
+    "area": 438317,
+    "lat": 33.3152,
+    "lng": 44.3661
+  },
+  {
+    "code": "ir",
+    "name": "Irán",
+    "capital": "Teherán",
+    "region": "asia",
+    "population": 81800269,
+    "area": 1648195,
+    "lat": 35.6892,
+    "lng": 51.389
+  },
+  {
+    "code": "ie",
+    "name": "Irlanda",
+    "capital": "Dublín",
+    "region": "europe",
+    "population": 4867309,
+    "area": 70273,
+    "lat": 53.3498,
+    "lng": -6.2603
+  },
+  {
+    "code": "is",
+    "name": "Islandia",
+    "capital": "Reikiavik",
+    "region": "europe",
+    "population": 352721,
+    "area": 103000,
+    "lat": 64.1466,
+    "lng": -21.9426
+  },
+  {
+    "code": "mh",
+    "name": "Islas Marshall",
+    "capital": "Majuro",
+    "region": "oceania",
+    "population": 58413,
+    "area": 181,
+    "lat": 7.1164,
+    "lng": 171.1858
+  },
+  {
+    "code": "sb",
+    "name": "Islas Salomón",
+    "capital": "Honiara",
+    "region": "oceania",
+    "population": 652858,
+    "area": 28896,
+    "lat": -9.4456,
+    "lng": 159.9729
+  },
+  {
+    "code": "il",
+    "name": "Israel",
+    "capital": "Jerusalén",
+    "region": "asia",
+    "population": 8882800,
+    "area": 20770,
+    "lat": 31.7683,
+    "lng": 35.2137
+  },
+  {
+    "code": "it",
+    "name": "Italia",
+    "capital": "Roma",
+    "region": "europe",
+    "population": 60421760,
+    "area": 301336,
+    "lat": 41.9028,
+    "lng": 12.4964
+  },
+  {
+    "code": "jm",
+    "name": "Jamaica",
+    "capital": "Kingston",
+    "region": "americas",
+    "population": 2934855,
+    "area": 10991,
+    "lat": 17.9712,
+    "lng": -76.7936
+  },
+  {
+    "code": "jp",
+    "name": "Japón",
+    "capital": "Tokio",
+    "region": "asia",
+    "population": 126529100,
+    "area": 377930,
+    "lat": 35.6762,
+    "lng": 139.6503
+  },
+  {
+    "code": "jo",
+    "name": "Jordania",
+    "capital": "Amán",
+    "region": "asia",
+    "population": 9956011,
+    "area": 89342,
+    "lat": 31.9454,
+    "lng": 35.9284
+  },
+  {
+    "code": "kz",
+    "name": "Kazajistán",
+    "capital": "Astaná",
+    "region": "asia",
+    "population": 18272430,
+    "area": 2724900,
+    "lat": 51.1694,
+    "lng": 71.4491
+  },
+  {
+    "code": "ke",
+    "name": "Kenia",
+    "capital": "Nairobi",
+    "region": "africa",
+    "population": 51393010,
+    "area": 580367,
+    "lat": -1.2921,
+    "lng": 36.8219
+  },
+  {
+    "code": "kg",
+    "name": "Kirguistán",
+    "capital": "Biskek",
+    "region": "asia",
+    "population": 6322800,
+    "area": 199951,
+    "lat": 42.8746,
+    "lng": 74.5698
+  },
+  {
+    "code": "ki",
+    "name": "Kiribati",
+    "capital": "Tarawa",
+    "region": "oceania",
+    "population": 115847,
+    "area": 811,
+    "lat": 1.3291,
+    "lng": 172.979
+  },
+  {
+    "code": "kw",
+    "name": "Kuwait",
+    "capital": "Kuwait",
+    "region": "asia",
+    "population": 4137309,
+    "area": 17818,
+    "lat": 29.3759,
+    "lng": 47.9774
+  },
+  {
+    "code": "la",
+    "name": "Laos",
+    "capital": "Vientián",
+    "region": "asia",
+    "population": 7061507,
+    "area": 236800,
+    "lat": 17.9757,
+    "lng": 102.6331
+  },
+  {
+    "code": "ls",
+    "name": "Lesoto",
+    "capital": "Maseru",
+    "region": "africa",
+    "population": 2108132,
+    "area": 30355,
+    "lat": -29.3167,
+    "lng": 27.4833
+  },
+  {
+    "code": "lv",
+    "name": "Letonia",
+    "capital": "Riga",
+    "region": "europe",
+    "population": 1927174,
+    "area": 64559,
+    "lat": 56.9496,
+    "lng": 24.1052
+  },
+  {
+    "code": "lb",
+    "name": "Líbano",
+    "capital": "Beirut",
+    "region": "asia",
+    "population": 6848925,
+    "area": 10452,
+    "lat": 33.8938,
+    "lng": 35.5018
+  },
+  {
+    "code": "lr",
+    "name": "Liberia",
+    "capital": "Monrovia",
+    "region": "africa",
+    "population": 4818977,
+    "area": 111369,
+    "lat": 6.3156,
+    "lng": -10.8074
+  },
+  {
+    "code": "ly",
+    "name": "Libia",
+    "capital": "Trípoli",
+    "region": "africa",
+    "population": 6678567,
+    "area": 1759540,
+    "lat": 32.8872,
+    "lng": 13.1913
+  },
+  {
+    "code": "li",
+    "name": "Liechtenstein",
+    "capital": "Vaduz",
+    "region": "europe",
+    "population": 37910,
+    "area": 160,
+    "lat": 47.141,
+    "lng": 9.5209
+  },
+  {
+    "code": "lt",
+    "name": "Lituania",
+    "capital": "Vilna",
+    "region": "europe",
+    "population": 2801543,
+    "area": 65300,
+    "lat": 54.6872,
+    "lng": 25.2797
+  },
+  {
+    "code": "lu",
+    "name": "Luxemburgo",
+    "capital": "Luxemburgo",
+    "region": "europe",
+    "population": 607950,
+    "area": 2586,
+    "lat": 49.6117,
+    "lng": 6.1319
+  },
+  {
+    "code": "mk",
+    "name": "Macedonia del Norte",
+    "capital": "Skopie",
+    "region": "europe",
+    "population": 2084367,
+    "area": 25713,
+    "lat": 41.9981,
+    "lng": 21.4254
+  },
+  {
+    "code": "mg",
+    "name": "Madagascar",
+    "capital": "Antananarivo",
+    "region": "africa",
+    "population": 26262368,
+    "area": 587041,
+    "lat": -18.8792,
+    "lng": 47.5079
+  },
+  {
+    "code": "my",
+    "name": "Malasia",
+    "capital": "Kuala Lumpur",
+    "region": "asia",
+    "population": 31528585,
+    "area": 330803,
+    "lat": 3.139,
+    "lng": 101.6869
+  },
+  {
+    "code": "mw",
+    "name": "Malaui",
+    "capital": "Lilongüe",
+    "region": "africa",
+    "population": 18143315,
+    "area": 118484,
+    "lat": -13.9626,
+    "lng": 33.7741
+  },
+  {
+    "code": "mv",
+    "name": "Maldivas",
+    "capital": "Malé",
+    "region": "asia",
+    "population": 515696,
+    "area": 300,
+    "lat": 4.1755,
+    "lng": 73.5093
+  },
+  {
+    "code": "ml",
+    "name": "Malí",
+    "capital": "Bamako",
+    "region": "africa",
+    "population": 19077690,
+    "area": 1240192,
+    "lat": 12.6392,
+    "lng": -8.0029
+  },
+  {
+    "code": "mt",
+    "name": "Malta",
+    "capital": "La Valeta",
+    "region": "europe",
+    "population": 484630,
+    "area": 316,
+    "lat": 35.8989,
+    "lng": 14.5146
+  },
+  {
+    "code": "ma",
+    "name": "Marruecos",
+    "capital": "Rabat",
+    "region": "africa",
+    "population": 36029138,
+    "area": 446550,
+    "lat": 34.0209,
+    "lng": -6.8416
+  },
+  {
+    "code": "mu",
+    "name": "Mauricio",
+    "capital": "Port Louis",
+    "region": "africa",
+    "population": 1265303,
+    "area": 2040,
+    "lat": -20.1609,
+    "lng": 57.5012
+  },
+  {
+    "code": "mr",
+    "name": "Mauritania",
+    "capital": "Nuakchot",
+    "region": "africa",
+    "population": 4403319,
+    "area": 1030700,
+    "lat": 18.0735,
+    "lng": -15.9582
+  },
+  {
+    "code": "mx",
+    "name": "México",
+    "capital": "Ciudad de México",
+    "region": "americas",
+    "population": 126190788,
+    "area": 1964375,
+    "lat": 19.4326,
+    "lng": -99.1332
+  },
+  {
+    "code": "fm",
+    "name": "Micronesia",
+    "capital": "Palikir",
+    "region": "oceania",
+    "population": 114164,
+    "area": 702,
+    "lat": 6.9248,
+    "lng": 158.161
+  },
+  {
+    "code": "md",
+    "name": "Moldavia",
+    "capital": "Chisináu",
+    "region": "europe",
+    "population": 2706049,
+    "area": 33846,
+    "lat": 47.0105,
+    "lng": 28.8638
+  },
+  {
+    "code": "mc",
+    "name": "Mónaco",
+    "capital": "Mónaco",
+    "region": "europe",
+    "population": 38682,
+    "area": 2,
+    "lat": 43.7384,
+    "lng": 7.4246
+  },
+  {
+    "code": "mn",
+    "name": "Mongolia",
+    "capital": "Ulán Bator",
+    "region": "asia",
+    "population": 3170208,
+    "area": 1564110,
+    "lat": 47.8864,
+    "lng": 106.9057
+  },
+  {
+    "code": "me",
+    "name": "Montenegro",
+    "capital": "Podgorica",
+    "region": "europe",
+    "population": 631219,
+    "area": 13812,
+    "lat": 42.4304,
+    "lng": 19.2594
+  },
+  {
+    "code": "mz",
+    "name": "Mozambique",
+    "capital": "Maputo",
+    "region": "africa",
+    "population": 29495962,
+    "area": 801590,
+    "lat": -25.9692,
+    "lng": 32.5732
+  },
+  {
+    "code": "na",
+    "name": "Namibia",
+    "capital": "Windhoek",
+    "region": "africa",
+    "population": 2448255,
+    "area": 825615,
+    "lat": -22.5609,
+    "lng": 17.0658
+  },
+  {
+    "code": "nr",
+    "name": "Nauru",
+    "capital": "Yaren",
+    "region": "oceania",
+    "population": 12704,
+    "area": 21,
+    "lat": -0.5477,
+    "lng": 166.9209
+  },
+  {
+    "code": "np",
+    "name": "Nepal",
+    "capital": "Katmandú",
+    "region": "asia",
+    "population": 28087871,
+    "area": 147181,
+    "lat": 27.7172,
+    "lng": 85.324
+  },
+  {
+    "code": "ni",
+    "name": "Nicaragua",
+    "capital": "Managua",
+    "region": "americas",
+    "population": 6465513,
+    "area": 130373,
+    "lat": 12.115,
+    "lng": -86.2362
+  },
+  {
+    "code": "ne",
+    "name": "Níger",
+    "capital": "Niamey",
+    "region": "africa",
+    "population": 22442948,
+    "area": 1267000,
+    "lat": 13.5116,
+    "lng": 2.1254
+  },
+  {
+    "code": "ng",
+    "name": "Nigeria",
+    "capital": "Abuya",
+    "region": "africa",
+    "population": 195874740,
+    "area": 923768,
+    "lat": 9.0765,
+    "lng": 7.3986
+  },
+  {
+    "code": "no",
+    "name": "Noruega",
+    "capital": "Oslo",
+    "region": "europe",
+    "population": 5311916,
+    "area": 323802,
+    "lat": 59.9139,
+    "lng": 10.7522
+  },
+  {
+    "code": "nz",
+    "name": "Nueva Zelanda",
+    "capital": "Wellington",
+    "region": "oceania",
+    "population": 4841000,
+    "area": 270467,
+    "lat": -41.2865,
+    "lng": 174.7762
+  },
+  {
+    "code": "om",
+    "name": "Omán",
+    "capital": "Mascate",
+    "region": "asia",
+    "population": 4829483,
+    "area": 309500,
+    "lat": 23.588,
+    "lng": 58.3829
+  },
+  {
+    "code": "nl",
+    "name": "Países Bajos",
+    "capital": "Ámsterdam",
+    "region": "europe",
+    "population": 17231624,
+    "area": 41850,
+    "lat": 52.3676,
+    "lng": 4.9041
+  },
+  {
+    "code": "pk",
+    "name": "Pakistán",
+    "capital": "Islamabad",
+    "region": "asia",
+    "population": 212215030,
+    "area": 881912,
+    "lat": 33.6844,
+    "lng": 73.0479
+  },
+  {
+    "code": "pw",
+    "name": "Palaos",
+    "capital": "Ngerulmud",
+    "region": "oceania",
+    "population": 17907,
+    "area": 459,
+    "lat": 7.5004,
+    "lng": 134.6242
+  },
+  {
+    "code": "ps",
+    "name": "Palestina",
+    "capital": "Ramala",
+    "region": "asia",
+    "population": 4569087,
+    "area": 6220,
+    "lat": 31.9038,
+    "lng": 35.2034
+  },
+  {
+    "code": "pa",
+    "name": "Panamá",
+    "capital": "Ciudad de Panamá",
+    "region": "americas",
+    "population": 4176873,
+    "area": 75417,
+    "lat": 8.9824,
+    "lng": -79.5199
+  },
+  {
+    "code": "pg",
+    "name": "Papúa Nueva Guinea",
+    "capital": "Port Moresby",
+    "region": "oceania",
+    "population": 8606316,
+    "area": 462840,
+    "lat": -9.4438,
+    "lng": 147.1803
+  },
+  {
+    "code": "py",
+    "name": "Paraguay",
+    "capital": "Asunción",
+    "region": "americas",
+    "population": 6956071,
+    "area": 406752,
+    "lat": -25.2637,
+    "lng": -57.5759
+  },
+  {
+    "code": "pe",
+    "name": "Perú",
+    "capital": "Lima",
+    "region": "americas",
+    "population": 31989256,
+    "area": 1285216,
+    "lat": -12.0464,
+    "lng": -77.0428
+  },
+  {
+    "code": "pl",
+    "name": "Polonia",
+    "capital": "Varsovia",
+    "region": "europe",
+    "population": 37974750,
+    "area": 312679,
+    "lat": 52.2297,
+    "lng": 21.0122
+  },
+  {
+    "code": "pt",
+    "name": "Portugal",
+    "capital": "Lisboa",
+    "region": "europe",
+    "population": 10283822,
+    "area": 92090,
+    "lat": 38.7223,
+    "lng": -9.1393
+  },
+  {
+    "code": "gb",
+    "name": "Reino Unido",
+    "capital": "Londres",
+    "region": "europe",
+    "population": 66460344,
+    "area": 242900,
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  {
+    "code": "cf",
+    "name": "República Centroafricana",
+    "capital": "Bangui",
+    "region": "africa",
+    "population": 4666377,
+    "area": 622984,
+    "lat": 4.3947,
+    "lng": 18.5582
+  },
+  {
+    "code": "cz",
+    "name": "República Checa",
+    "capital": "Praga",
+    "region": "europe",
+    "population": 10850620,
+    "area": 78865,
+    "lat": 50.0755,
+    "lng": 14.4378
+  },
+  {
+    "code": "cg",
+    "name": "República del Congo",
+    "capital": "Brazzaville",
+    "region": "africa",
+    "population": 5244363,
+    "area": 342000,
+    "lat": -4.2634,
+    "lng": 15.2429
+  },
+  {
+    "code": "cd",
+    "name": "República Democrática del Congo",
+    "capital": "Kinsasa",
+    "region": "africa",
+    "population": 99010212,
+    "area": 2344858,
+    "lat": -4.4419,
+    "lng": 15.2663
+  },
+  {
+    "code": "do",
+    "name": "República Dominicana",
+    "capital": "Santo Domingo",
+    "region": "americas",
+    "population": 10627165,
+    "area": 48671,
+    "lat": 18.4861,
+    "lng": -69.9312
+  },
+  {
+    "code": "rw",
+    "name": "Ruanda",
+    "capital": "Kigali",
+    "region": "africa",
+    "population": 12301939,
+    "area": 26338,
+    "lat": -1.9441,
+    "lng": 30.0619
+  },
+  {
+    "code": "ro",
+    "name": "Rumanía",
+    "capital": "Bucarest",
+    "region": "europe",
+    "population": 19466145,
+    "area": 238391,
+    "lat": 44.4268,
+    "lng": 26.1025
+  },
+  {
+    "code": "ru",
+    "name": "Rusia",
+    "capital": "Moscú",
+    "region": "europe",
+    "population": 144478050,
+    "area": 17098242,
+    "lat": 55.7558,
+    "lng": 37.6173
+  },
+  {
+    "code": "ws",
+    "name": "Samoa",
+    "capital": "Apia",
+    "region": "oceania",
+    "population": 196130,
+    "area": 2842,
+    "lat": -13.8507,
+    "lng": -171.7514
+  },
+  {
+    "code": "kn",
+    "name": "San Cristóbal y Nieves",
+    "capital": "Basseterre",
+    "region": "americas",
+    "population": 52441,
+    "area": 261,
+    "lat": 17.3026,
+    "lng": -62.7177
+  },
+  {
+    "code": "sm",
+    "name": "San Marino",
+    "capital": "San Marino",
+    "region": "europe",
+    "population": 33785,
+    "area": 61,
+    "lat": 43.9333,
+    "lng": 12.45
+  },
+  {
+    "code": "vc",
+    "name": "San Vicente y las Granadinas",
+    "capital": "Kingstown",
+    "region": "americas",
+    "population": 110210,
+    "area": 389,
+    "lat": 13.1579,
+    "lng": -61.2248
+  },
+  {
+    "code": "lc",
+    "name": "Santa Lucía",
+    "capital": "Castries",
+    "region": "americas",
+    "population": 181889,
+    "area": 616,
+    "lat": 14.0101,
+    "lng": -60.9875
+  },
+  {
+    "code": "st",
+    "name": "Santo Tomé y Príncipe",
+    "capital": "Santo Tomé",
+    "region": "africa",
+    "population": 211028,
+    "area": 964,
+    "lat": 0.3365,
+    "lng": 6.7273
+  },
+  {
+    "code": "sn",
+    "name": "Senegal",
+    "capital": "Dakar",
+    "region": "africa",
+    "population": 15854360,
+    "area": 196722,
+    "lat": 14.7167,
+    "lng": -17.4677
+  },
+  {
+    "code": "rs",
+    "name": "Serbia",
+    "capital": "Belgrado",
+    "region": "europe",
+    "population": 6963764,
+    "area": 88361,
+    "lat": 44.7866,
+    "lng": 20.4489
+  },
+  {
+    "code": "sc",
+    "name": "Seychelles",
+    "capital": "Victoria",
+    "region": "africa",
+    "population": 96762,
+    "area": 452,
+    "lat": -4.6191,
+    "lng": 55.4513
+  },
+  {
+    "code": "sl",
+    "name": "Sierra Leona",
+    "capital": "Freetown",
+    "region": "africa",
+    "population": 7650154,
+    "area": 71740,
+    "lat": 8.4657,
+    "lng": -13.2317
+  },
+  {
+    "code": "sg",
+    "name": "Singapur",
+    "capital": "Singapur",
+    "region": "asia",
+    "population": 5638676,
+    "area": 710,
+    "lat": 1.3521,
+    "lng": 103.8198
+  },
+  {
+    "code": "sy",
+    "name": "Siria",
+    "capital": "Damasco",
+    "region": "asia",
+    "population": 16906283,
+    "area": 185180,
+    "lat": 33.5138,
+    "lng": 36.2765
+  },
+  {
+    "code": "so",
+    "name": "Somalia",
+    "capital": "Mogadiscio",
+    "region": "africa",
+    "population": 15008154,
+    "area": 637657,
+    "lat": 2.0469,
+    "lng": 45.3182
+  },
+  {
+    "code": "lk",
+    "name": "Sri Lanka",
+    "capital": "Sri Jayawardenapura Kotte",
+    "region": "asia",
+    "population": 21670000,
+    "area": 65610,
+    "lat": 6.8941,
+    "lng": 79.9025
+  },
+  {
+    "code": "sz",
+    "name": "Esuatini",
+    "capital": "Mbabane",
+    "region": "africa",
+    "population": 1136191,
+    "area": 17364,
+    "lat": -26.3054,
+    "lng": 31.1367
+  },
+  {
+    "code": "za",
+    "name": "Sudáfrica",
+    "capital": "Pretoria",
+    "region": "africa",
+    "population": 57779622,
+    "area": 1221037,
+    "lat": -25.7479,
+    "lng": 28.2293
+  },
+  {
+    "code": "sd",
+    "name": "Sudán",
+    "capital": "Jartum",
+    "region": "africa",
+    "population": 41801533,
+    "area": 1886068,
+    "lat": 15.5007,
+    "lng": 32.5599
+  },
+  {
+    "code": "ss",
+    "name": "Sudán del Sur",
+    "capital": "Yuba",
+    "region": "africa",
+    "population": 10975920,
+    "area": 619745,
+    "lat": 4.8594,
+    "lng": 31.5713
+  },
+  {
+    "code": "se",
+    "name": "Suecia",
+    "capital": "Estocolmo",
+    "region": "europe",
+    "population": 10175214,
+    "area": 450295,
+    "lat": 59.3293,
+    "lng": 18.0686
+  },
+  {
+    "code": "ch",
+    "name": "Suiza",
+    "capital": "Berna",
+    "region": "europe",
+    "population": 8513227,
+    "area": 41284,
+    "lat": 46.948,
+    "lng": 7.4474
+  },
+  {
+    "code": "sr",
+    "name": "Surinam",
+    "capital": "Paramaribo",
+    "region": "americas",
+    "population": 575991,
+    "area": 163820,
+    "lat": 5.852,
+    "lng": -55.2038
+  },
+  {
+    "code": "th",
+    "name": "Tailandia",
+    "capital": "Bangkok",
+    "region": "asia",
+    "population": 69428524,
+    "area": 513120,
+    "lat": 13.7563,
+    "lng": 100.5018
+  },
+  {
+    "code": "tz",
+    "name": "Tanzania",
+    "capital": "Dodoma",
+    "region": "africa",
+    "population": 56318348,
+    "area": 945087,
+    "lat": -6.163,
+    "lng": 35.7516
+  },
+  {
+    "code": "tj",
+    "name": "Tayikistán",
+    "capital": "Dusambé",
+    "region": "asia",
+    "population": 9100837,
+    "area": 143100,
+    "lat": 38.5598,
+    "lng": 68.787
+  },
+  {
+    "code": "tl",
+    "name": "Timor Oriental",
+    "capital": "Dili",
+    "region": "asia",
+    "population": 1341296,
+    "area": 14874,
+    "lat": -8.5569,
+    "lng": 125.5603
+  },
+  {
+    "code": "tg",
+    "name": "Togo",
+    "capital": "Lomé",
+    "region": "africa",
+    "population": 7889094,
+    "area": 56785,
+    "lat": 6.1319,
+    "lng": 1.2228
+  },
+  {
+    "code": "to",
+    "name": "Tonga",
+    "capital": "Nukualofa",
+    "region": "oceania",
+    "population": 103197,
+    "area": 747,
+    "lat": -21.1393,
+    "lng": -175.2049
+  },
+  {
+    "code": "tt",
+    "name": "Trinidad y Tobago",
+    "capital": "Puerto España",
+    "region": "americas",
+    "population": 1389858,
+    "area": 5130,
+    "lat": 10.6549,
+    "lng": -61.5019
+  },
+  {
+    "code": "tn",
+    "name": "Túnez",
+    "capital": "Túnez",
+    "region": "africa",
+    "population": 11565204,
+    "area": 163610,
+    "lat": 36.8065,
+    "lng": 10.1815
+  },
+  {
+    "code": "tm",
+    "name": "Turkmenistán",
+    "capital": "Asjabad",
+    "region": "asia",
+    "population": 5850908,
+    "area": 488100,
+    "lat": 37.9601,
+    "lng": 58.3261
+  },
+  {
+    "code": "tr",
+    "name": "Turquía",
+    "capital": "Ankara",
+    "region": "asia",
+    "population": 85372377,
+    "area": 783562,
+    "lat": 39.9334,
+    "lng": 32.8597
+  },
+  {
+    "code": "tv",
+    "name": "Tuvalu",
+    "capital": "Funafuti",
+    "region": "oceania",
+    "population": 11508,
+    "area": 26,
+    "lat": -8.5211,
+    "lng": 179.1962
+  },
+  {
+    "code": "ua",
+    "name": "Ucrania",
+    "capital": "Kiev",
+    "region": "europe",
+    "population": 44622516,
+    "area": 603500,
+    "lat": 50.4501,
+    "lng": 30.5234
+  },
+  {
+    "code": "ug",
+    "name": "Uganda",
+    "capital": "Kampala",
+    "region": "africa",
+    "population": 42723139,
+    "area": 241550,
+    "lat": 0.3476,
+    "lng": 32.5825
+  },
+  {
+    "code": "uy",
+    "name": "Uruguay",
+    "capital": "Montevideo",
+    "region": "americas",
+    "population": 3449299,
+    "area": 181034,
+    "lat": -34.9011,
+    "lng": -56.1645
+  },
+  {
+    "code": "uz",
+    "name": "Uzbekistán",
+    "capital": "Taskent",
+    "region": "asia",
+    "population": 32955400,
+    "area": 447400,
+    "lat": 41.2995,
+    "lng": 69.2401
+  },
+  {
+    "code": "vu",
+    "name": "Vanuatu",
+    "capital": "Port Vila",
+    "region": "oceania",
+    "population": 292680,
+    "area": 12189,
+    "lat": -17.7333,
+    "lng": 168.3273
+  },
+  {
+    "code": "ve",
+    "name": "Venezuela",
+    "capital": "Caracas",
+    "region": "americas",
+    "population": 28870195,
+    "area": 916445,
+    "lat": 10.4806,
+    "lng": -66.9036
+  },
+  {
+    "code": "vn",
+    "name": "Vietnam",
+    "capital": "Hanói",
+    "region": "asia",
+    "population": 95540395,
+    "area": 331212,
+    "lat": 21.0285,
+    "lng": 105.8542
+  },
+  {
+    "code": "ye",
+    "name": "Yemen",
+    "capital": "Saná",
+    "region": "asia",
+    "population": 28498687,
+    "area": 527968,
+    "lat": 15.3694,
+    "lng": 44.191
+  },
+  {
+    "code": "dj",
+    "name": "Yibuti",
+    "capital": "Yibuti",
+    "region": "africa",
+    "population": 958920,
+    "area": 23200,
+    "lat": 11.8251,
+    "lng": 42.5903
+  },
+  {
+    "code": "zm",
+    "name": "Zambia",
+    "capital": "Lusaka",
+    "region": "africa",
+    "population": 17351822,
+    "area": 752612,
+    "lat": -15.3875,
+    "lng": 28.3228
+  },
+  {
+    "code": "zw",
+    "name": "Zimbabue",
+    "capital": "Harare",
+    "region": "africa",
+    "population": 14439018,
+    "area": 390757,
+    "lat": -17.8252,
+    "lng": 31.0335
+  }
+]

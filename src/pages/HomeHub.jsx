@@ -1,6 +1,16 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { MapPin, Lock, ArrowRight, Globe2, Scale, Trophy, X, Timer } from 'lucide-react'
+import {
+  MapPin,
+  ArrowRight,
+  Globe2,
+  Scale,
+  Trophy,
+  X,
+  Timer,
+  ArrowUp,
+  ArrowDown,
+} from 'lucide-react'
 
 function PinDropPreview() {
   return (
@@ -25,8 +35,25 @@ function PinDropPreview() {
           className="opacity-90"
         />
         <g transform="translate(130, 32)">
-          <rect x="-30" y="-12" width="60" height="22" rx="11" fill="#0f172a" stroke="#334155" strokeWidth="1" />
-          <text x="0" y="3" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="700" fontFamily="ui-monospace, monospace">
+          <rect
+            x="-30"
+            y="-12"
+            width="60"
+            height="22"
+            rx="11"
+            fill="#0f172a"
+            stroke="#334155"
+            strokeWidth="1"
+          />
+          <text
+            x="0"
+            y="3"
+            textAnchor="middle"
+            fill="#34d399"
+            fontSize="10"
+            fontWeight="700"
+            fontFamily="ui-monospace, monospace"
+          >
             +842 pts
           </text>
         </g>
@@ -72,7 +99,9 @@ function CapitalsPreview() {
 
       {/* País y pin */}
       <div className="relative z-10 text-center my-auto">
-        <div className="text-[10px] uppercase tracking-wider text-slate-400">¿Capital de...?</div>
+        <div className="text-[10px] uppercase tracking-wider text-slate-400">
+          ¿Capital de...?
+        </div>
         <div className="text-lg font-black text-white">Japón</div>
       </div>
 
@@ -95,15 +124,42 @@ function CapitalsPreview() {
   )
 }
 
-function ComingSoonPreview({ icon: Icon, label }) {
+function HigherOrLowerPreview() {
   return (
-    <div className="relative h-44 w-full overflow-hidden rounded-2xl bg-[#070d1d] border border-slate-800/80 flex flex-col items-center justify-center gap-3">
-      <div className="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-500">
-        <Icon className="w-6 h-6" />
+    <div className="relative h-44 w-full overflow-hidden rounded-2xl bg-[#070d1d] border border-slate-800/80 p-3 flex flex-col justify-between">
+      <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 via-transparent to-emerald-500/10" />
+
+      <div className="relative z-10 flex items-center justify-between">
+        <span className="px-2 py-0.5 rounded-full bg-slate-900/90 border border-slate-700 text-[10px] font-semibold text-amber-300">
+          Área / Población
+        </span>
+        <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono font-bold text-emerald-300">
+          Racha
+        </span>
       </div>
-      <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 border border-slate-800 text-[11px] font-medium text-slate-500">
-        <Lock className="w-3 h-3" />
-        <span>{label}</span>
+
+      <div className="relative z-10 grid grid-cols-2 gap-2 my-auto items-center">
+        <div className="rounded-xl bg-slate-900/90 border border-emerald-500/30 p-2 text-center">
+          <div className="text-[11px] font-bold text-white">España</div>
+          <div className="text-[10px] font-mono text-emerald-400 mt-0.5">
+            505.990 km²
+          </div>
+        </div>
+        <div className="rounded-xl bg-slate-900/90 border border-amber-500/30 p-2 text-center">
+          <div className="text-[11px] font-bold text-white">Japón</div>
+          <div className="text-[10px] font-mono text-amber-400 mt-0.5">
+            ¿Mayor o menor?
+          </div>
+        </div>
+      </div>
+
+      <div className="relative z-10 grid grid-cols-2 gap-1.5">
+        <div className="py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-[10px] text-emerald-300 font-bold flex items-center justify-center gap-1">
+          <ArrowUp className="w-3 h-3" /> Mayor
+        </div>
+        <div className="py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-[10px] text-rose-300 font-bold flex items-center justify-center gap-1">
+          <ArrowDown className="w-3 h-3" /> Menor
+        </div>
       </div>
     </div>
   )
@@ -142,47 +198,47 @@ const GAMES = [
   },
   {
     id: 'size-compare',
-    title: '¿Cuál es mayor?',
-    badge: 'Próximamente',
+    title: 'Higher or Lower',
+    badge: '2 Modos',
     description:
-      'Compara dos países y adivina cuál tiene mayor superficie real superando la distorsión de Mercator.',
+      'Compara dos países y adivina cuál tiene mayor superficie o población.',
+    to: '/play/higher-or-lower',
     icon: Scale,
     accent: 'text-amber-400',
-    available: false,
-    preview: <ComingSoonPreview icon={Scale} label="En desarrollo" />,
+    badgeStyle: 'bg-amber-500/10 text-amber-300 border-amber-500/30',
+    buttonStyle:
+      'bg-gradient-to-r from-amber-500 to-orange-400 hover:from-amber-400 hover:to-orange-300 text-slate-950',
+    available: true,
+    preview: <HigherOrLowerPreview />,
   },
 ]
 
+function readScore(key) {
+  try {
+    const raw = localStorage.getItem(key)
+    if (!raw) return 0
+    const parsed = JSON.parse(raw)
+    return typeof parsed === 'object' ? parsed.score || 0 : Number(raw) || 0
+  } catch {
+    return Number(localStorage.getItem(key)) || 0
+  }
+}
+
+function getAllLocalScores() {
+  return {
+    pindropAll: readScore('geoplay_pindrop_record_all'),
+    pindropCapitals: readScore('geoplay_pindrop_record_capitals'),
+    pindropMonuments: readScore('geoplay_pindrop_record_monuments'),
+    capitalsEasy: readScore('geoplay_capitals_best_easy'),
+    capitalsHard: readScore('geoplay_capitals_best_hard'),
+    holPopulation: readScore('geoplay_hol_best_population'),
+    holArea: readScore('geoplay_hol_best_area'),
+  }
+}
+
 export default function HomeHub() {
   const [showScores, setShowScores] = useState(false)
-  const [scores, setScores] = useState({
-    pindropAll: 0,
-    pindropCapitals: 0,
-    pindropMonuments: 0,
-    capitalsEasy: 0,
-    capitalsHard: 0,
-  })
-
-  useEffect(() => {
-    const readScore = (key) => {
-      try {
-        const raw = localStorage.getItem(key)
-        if (!raw) return 0
-        const parsed = JSON.parse(raw)
-        return typeof parsed === 'object' ? parsed.score || 0 : Number(raw) || 0
-      } catch {
-        return Number(localStorage.getItem(key)) || 0
-      }
-    }
-
-    setScores({
-      pindropAll: readScore('geoplay_pindrop_record_all'),
-      pindropCapitals: readScore('geoplay_pindrop_record_capitals'),
-      pindropMonuments: readScore('geoplay_pindrop_record_monuments'),
-      capitalsEasy: readScore('geoplay_capitals_best_easy'),
-      capitalsHard: readScore('geoplay_capitals_best_hard'),
-    })
-  }, [showScores])
+  const scores = getAllLocalScores()
 
   return (
     <div className="flex-1 w-full max-w-6xl mx-auto px-4 py-8 sm:py-12">
@@ -222,7 +278,9 @@ export default function HomeHub() {
               <div className="flex items-center justify-between gap-2 mt-5 px-1">
                 <div className="flex items-center gap-2 min-w-0">
                   <Icon className={`w-5 h-5 shrink-0 ${game.accent}`} />
-                  <h2 className="text-xl font-bold text-white truncate">{game.title}</h2>
+                  <h2 className="text-xl font-bold text-white truncate">
+                    {game.title}
+                  </h2>
                 </div>
                 <span
                   className={`shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
@@ -327,6 +385,26 @@ export default function HomeHub() {
                     <div className="text-[11px] text-slate-400">Modo Difícil</div>
                     <div className="font-mono font-bold text-white text-sm mt-0.5">
                       {scores.capitalsHard} aciertos
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
+                  Higher or Lower
+                </h3>
+                <div className="grid grid-cols-2 gap-2 text-center">
+                  <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                    <div className="text-[11px] text-slate-400">Población</div>
+                    <div className="font-mono font-bold text-white text-sm mt-0.5">
+                      {scores.holPopulation} racha
+                    </div>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                    <div className="text-[11px] text-slate-400">Tamaño</div>
+                    <div className="font-mono font-bold text-white text-sm mt-0.5">
+                      {scores.holArea} racha
                     </div>
                   </div>
                 </div>
